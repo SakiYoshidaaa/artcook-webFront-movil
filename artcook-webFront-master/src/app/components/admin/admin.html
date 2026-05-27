@@ -1,0 +1,251 @@
+<div class="admin-page">
+
+  <aside class="admin-sidebar">
+    <div class="sidebar-brand">
+      <span>Art<span class="brand-accent">Cook</span></span>
+      <small>Panel Admin</small>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button [class.active]="tabActiva === 'usuarios'" (click)="setTab('usuarios')">
+        <i class="bi bi-people-fill"></i>
+        <span>Usuarios</span>
+        <span class="badge">{{ totalUsuarios }}</span>
+      </button>
+      <button [class.active]="tabActiva === 'recetas'" (click)="setTab('recetas')">
+        <i class="bi bi-journal-richtext"></i>
+        <span>Recetas</span>
+        <span class="badge">{{ totalRecetas }}</span>
+      </button>
+      <button [class.active]="tabActiva === 'auditoria'" (click)="setTab('auditoria')">
+        <i class="bi bi-shield-check"></i>
+        <span>Auditoría</span>
+        <span class="badge">{{ totalAuditorias }}</span>
+      </button>
+    </nav>
+
+    <button class="btn-logout" (click)="logout()">
+      <i class="bi bi-box-arrow-left"></i>
+      <span>Cerrar sesión</span>
+    </button>
+  </aside>
+
+  <main class="admin-main">
+
+    @if (mensaje) {
+      <div [class]="'admin-alert admin-alert-' + tipoMensaje">
+        <i class="bi" [class.bi-check-circle]="tipoMensaje === 'success'" [class.bi-exclamation-triangle]="tipoMensaje === 'error'"></i>
+        {{ mensaje }}
+      </div>
+    }
+
+    @if (tabActiva === 'usuarios') {
+      <div class="tab-panel">
+        <div class="panel-header">
+          <h2><i class="bi bi-people-fill"></i> Gestión de Usuarios</h2>
+          <button class="btn-recargar" (click)="cargarUsuarios()">
+            <i class="bi bi-arrow-clockwise"></i> Recargar
+          </button>
+        </div>
+
+        @if (cargandoUsuarios) {
+          <div class="loading-state">
+            <div class="spinner"></div>
+            <p>Cargando usuarios...</p>
+          </div>
+        } @else if (usuarios.length === 0) {
+          <div class="empty-state">
+            <i class="bi bi-people"></i>
+            <p>No hay usuarios registrados</p>
+          </div>
+        } @else {
+          <div class="table-wrapper">
+            <table>
+              <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Email</th>
+                <th>Rol</th>
+                <th>Verificado</th>
+                <th>Estado</th>
+                <th>Registro</th>
+                <th>Acciones</th>
+              </tr>
+              </thead>
+              <tbody>
+                @for (u of usuarios; track u.id) {
+                  <tr>
+                    <td>{{ u.id }}</td>
+                    <td>{{ u.nombre }}</td>
+                    <td>{{ u.email }}</td>
+                    <td>
+                      <span class="chip" [class.chip-admin]="u.rol === 'ADMIN'" [class.chip-user]="u.rol === 'USER'">
+                        {{ u.rol }}
+                      </span>
+                    </td>
+                    <td>
+                      <span class="chip" [class.chip-success]="u.emailVerificado" [class.chip-warning]="!u.emailVerificado">
+                        {{ u.emailVerificado ? 'Verificado' : 'Pendiente' }}
+                      </span>
+                    </td>
+                    <td>
+                      <span class="chip" [class.chip-success]="u.activo" [class.chip-danger]="!u.activo">
+                        {{ u.activo ? 'Activo' : 'Inactivo' }}
+                      </span>
+                    </td>
+                    <td>{{ u.fechaRegistro | date:'dd/MM/yyyy' }}</td>
+                    <td>
+                      <div class="action-btns">
+                        <button class="btn-action btn-toggle" (click)="cambiarEstado(u.id, u.activo)" [title]="u.activo ? 'Desactivar' : 'Activar'">
+                          <i class="bi" [class.bi-toggle-on]="u.activo" [class.bi-toggle-off]="!u.activo"></i>
+                        </button>
+                        <button class="btn-action btn-delete" (click)="eliminarUsuario(u.id)" title="Eliminar">
+                          <i class="bi bi-trash"></i>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </div>
+    }
+
+    @if (tabActiva === 'recetas') {
+      <div class="tab-panel">
+        <div class="panel-header">
+          <h2><i class="bi bi-journal-richtext"></i> Gestión de Recetas</h2>
+          <div class="panel-actions">
+            <select [(ngModel)]="filtroTipoReceta" (change)="cargarRecetas()">
+              <option value="">Todos los tipos</option>
+              <option value="COCINA">Cocina</option>
+              <option value="MANUALIDAD">Manualidad</option>
+            </select>
+            <button class="btn-recargar" (click)="cargarRecetas()">
+              <i class="bi bi-arrow-clockwise"></i> Recargar
+            </button>
+          </div>
+        </div>
+
+        @if (cargandoRecetas) {
+          <div class="loading-state">
+            <div class="spinner"></div>
+            <p>Cargando recetas...</p>
+          </div>
+        } @else if (recetas.length === 0) {
+          <div class="empty-state">
+            <i class="bi bi-journal"></i>
+            <p>No hay recetas registradas</p>
+          </div>
+        } @else {
+          <div class="table-wrapper">
+            <table>
+              <thead>
+              <tr>
+                <th>ID</th>
+                <th>Título</th>
+                <th>Tipo</th>
+                <th>Prompt</th>
+                <th>Usuario</th>
+                <th>Fecha</th>
+                <th>Acciones</th>
+              </tr>
+              </thead>
+              <tbody>
+                @for (r of recetas; track r.id) {
+                  <tr>
+                    <td>{{ r.id }}</td>
+                    <td>{{ r.titulo }}</td>
+                    <td>
+                      <span class="chip" [class.chip-cocina]="r.tipo === 'COCINA'" [class.chip-manual]="r.tipo === 'MANUALIDAD'">
+                        {{ r.tipo }}
+                      </span>
+                    </td>
+                    <td class="td-prompt">{{ r.prompt }}</td>
+                    <td>{{ r.usuarioEmail || r.usuarioId }}</td>
+                    <td>{{ r.fechaCreacion | date:'dd/MM/yyyy HH:mm' }}</td>
+                    <td>
+                      <button class="btn-action btn-delete" (click)="eliminarReceta(r.id)" title="Eliminar">
+                        <i class="bi bi-trash"></i>
+                      </button>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </div>
+    }
+
+    @if (tabActiva === 'auditoria') {
+      <div class="tab-panel">
+        <div class="panel-header">
+          <h2><i class="bi bi-shield-check"></i> Auditoría del Sistema</h2>
+          <div class="panel-actions">
+            <select [(ngModel)]="filtroAccion" (change)="cargarAuditoria()">
+              <option value="">Todas las acciones</option>
+              <option value="LOGIN">Login</option>
+              <option value="REGISTRO">Registro</option>
+              <option value="GENERAR_RECETA">Generar receta</option>
+              <option value="ELIMINAR_RECETA">Eliminar receta</option>
+              <option value="ELIMINAR_USUARIO">Eliminar usuario</option>
+              <option value="ACTIVAR_USUARIO">Activar usuario</option>
+              <option value="DESACTIVAR_USUARIO">Desactivar usuario</option>
+            </select>
+            <button class="btn-recargar" (click)="cargarAuditoria()">
+              <i class="bi bi-arrow-clockwise"></i> Recargar
+            </button>
+          </div>
+        </div>
+
+        @if (cargandoAuditoria) {
+          <div class="loading-state">
+            <div class="spinner"></div>
+            <p>Cargando auditoría...</p>
+          </div>
+        } @else if (auditorias.length === 0) {
+          <div class="empty-state">
+            <i class="bi bi-shield"></i>
+            <p>No hay registros</p>
+          </div>
+        } @else {
+          <div class="table-wrapper">
+            <table>
+              <thead>
+              <tr>
+                <th>ID</th>
+                <th>Usuario ID</th>
+                <th>Acción</th>
+                <th>Entidad</th>
+                <th>Detalle</th>
+                <th>ID Entidad</th>
+                <th>Fecha</th>
+              </tr>
+              </thead>
+              <tbody>
+                @for (a of auditorias; track a.id) {
+                  <tr>
+                    <td>{{ a.id }}</td>
+                    <td>{{ a.usuarioId }}</td>
+                    <td>
+                      <span class="chip chip-accion">{{ a.accion }}</span>
+                    </td>
+                    <td>{{ a.entidad }}</td>
+                    <td class="td-prompt">{{ a.detalles }}</td>
+                    <td>{{ a.idEntidad }}</td>
+                    <td>{{ a.fechaAccion | date:'dd/MM/yyyy HH:mm' }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </div>
+    }
+
+  </main>
+</div>

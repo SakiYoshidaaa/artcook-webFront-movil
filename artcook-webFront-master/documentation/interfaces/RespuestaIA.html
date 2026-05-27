@@ -1,0 +1,900 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>artcook-web documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">artcook-web documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Interfaces</li>
+  <li class="breadcrumb-item"
+  >
+  RespuestaIA</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>src/app/components/manualidades/manualidades.ts</code>
+        </p>
+
+
+
+
+        <section data-compodoc="block-index">
+            <h3 id="index">Index</h3>
+            <table class="table table-sm table-bordered index-table">
+                <tbody>
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Properties</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                        <a href="#cargando" 
+>
+                                            cargando
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#contenido" 
+>
+                                            contenido
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#error" 
+>
+                                            error
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#errorVideo" 
+>
+                                            errorVideo
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#generandoVideo" 
+>
+                                            generandoVideo
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#icono" 
+>
+                                            icono
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#nombre" 
+>
+                                            nombre
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#recetaId" 
+>
+                                            recetaId
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#urlVideo" 
+>
+                                            urlVideo
+                                        </a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+
+
+            <section data-compodoc="block-properties">
+                <h3 id="inputs">Properties</h3>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="cargando"></a>
+                                        <span class="name "><b>cargando</b>
+                                            <a href="#cargando">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>cargando:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="contenido"></a>
+                                        <span class="name "><b>contenido</b>
+                                            <a href="#contenido">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>contenido:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="error"></a>
+                                        <span class="name "><b>error</b>
+                                            <a href="#error">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>error:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="errorVideo"></a>
+                                        <span class="name "><b>errorVideo</b>
+                                            <a href="#errorVideo">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>errorVideo:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="generandoVideo"></a>
+                                        <span class="name "><b>generandoVideo</b>
+                                            <a href="#generandoVideo">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>generandoVideo:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="icono"></a>
+                                        <span class="name "><b>icono</b>
+                                            <a href="#icono">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>icono:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="nombre"></a>
+                                        <span class="name "><b>nombre</b>
+                                            <a href="#nombre">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>nombre:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="recetaId"></a>
+                                        <span class="name "><b>recetaId</b>
+                                            <a href="#recetaId">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>recetaId:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="urlVideo"></a>
+                                        <span class="name "><b>urlVideo</b>
+                                            <a href="#urlVideo">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>urlVideo:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+            </section>
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, ChangeDetectorRef } from &#x27;@angular/core&#x27;;
+import { CommonModule } from &#x27;@angular/common&#x27;;
+import { FormsModule } from &#x27;@angular/forms&#x27;;
+import { RouterLink, Router } from &#x27;@angular/router&#x27;;
+import { RecetaService } from &#x27;../../services/receta&#x27;;
+import { AuthService } from &#x27;../../services/auth&#x27;;
+import { VideoService } from &#x27;../../services/video&#x27;;
+
+interface RespuestaIA {
+  nombre: string;
+  icono: string;
+  contenido: string;
+  cargando: boolean;
+  error: string;
+  urlVideo: string;
+  generandoVideo: boolean;
+  errorVideo: string;
+  recetaId: number;
+}
+
+@Component({
+  selector: &#x27;app-manualidades&#x27;,
+  standalone: true,
+  imports: [CommonModule, FormsModule, RouterLink],
+  templateUrl: &#x27;./manualidades.html&#x27;,
+  styleUrl: &#x27;./manualidades.css&#x27;
+})
+export class ManualidadesComponent {
+
+  prompt: string &#x3D; &#x27;&#x27;;
+  titulo: string &#x3D; &#x27;&#x27;;
+  buscando: boolean &#x3D; false;
+  resultadosMostrados: boolean &#x3D; false;
+  videoListo: boolean &#x3D; false;
+  iaSeleccionada: string &#x3D; &#x27;todas&#x27;;
+  errorPrompt: string &#x3D; &#x27;&#x27;;
+
+  opcionesIA &#x3D; [
+    { key: &#x27;gpt&#x27;,    nombre: &#x27;OpenAI&#x27;, icono: &#x27;bi-stars&#x27; },
+    { key: &#x27;gemini&#x27;, nombre: &#x27;Gemini&#x27;, icono: &#x27;bi-gem&#x27;   },
+    { key: &#x27;claude&#x27;, nombre: &#x27;Claude&#x27;, icono: &#x27;bi-cpu&#x27;   }
+  ];
+
+  ias: RespuestaIA[] &#x3D; [
+    { nombre: &#x27;OpenAI&#x27;, icono: &#x27;bi-stars&#x27;, contenido: &#x27;&#x27;, cargando: false, error: &#x27;&#x27;, urlVideo: &#x27;&#x27;, generandoVideo: false, errorVideo: &#x27;&#x27;, recetaId: 0 },
+    { nombre: &#x27;Gemini&#x27;, icono: &#x27;bi-gem&#x27;,   contenido: &#x27;&#x27;, cargando: false, error: &#x27;&#x27;, urlVideo: &#x27;&#x27;, generandoVideo: false, errorVideo: &#x27;&#x27;, recetaId: 0 },
+    { nombre: &#x27;Claude&#x27;, icono: &#x27;bi-cpu&#x27;,   contenido: &#x27;&#x27;, cargando: false, error: &#x27;&#x27;, urlVideo: &#x27;&#x27;, generandoVideo: false, errorVideo: &#x27;&#x27;, recetaId: 0 }
+  ];
+
+  constructor(
+    private router: Router,
+    private recetaService: RecetaService,
+    private authService: AuthService,
+    private videoService: VideoService,
+    private cdr: ChangeDetectorRef
+  ) {}
+
+  seleccionarIA(ia: string): void {
+    this.iaSeleccionada &#x3D; ia;
+  }
+
+  parsearContenido(contenido: string): any {
+    if (!contenido) return null;
+    try {
+      let limpio &#x3D; contenido
+        .replace(/&#x60;&#x60;&#x60;json/gi, &#x27;&#x27;)
+        .replace(/&#x60;&#x60;&#x60;/g, &#x27;&#x27;)
+        .trim();
+
+      const jsonMatch &#x3D; limpio.match(/\{[\s\S]*\}/);
+      if (jsonMatch) {
+        limpio &#x3D; jsonMatch[0];
+      }
+
+      const parsed &#x3D; JSON.parse(limpio);
+      if (parsed.error) return null;
+      return parsed;
+    } catch {
+      return null;
+    }
+  }
+
+  obtenerError(contenido: string): string {
+    if (!contenido) return &#x27;&#x27;;
+    try {
+      let limpio &#x3D; contenido
+        .replace(/&#x60;&#x60;&#x60;json/gi, &#x27;&#x27;)
+        .replace(/&#x60;&#x60;&#x60;/g, &#x27;&#x27;)
+        .trim();
+
+      const jsonMatch &#x3D; limpio.match(/\{[\s\S]*\}/);
+      if (jsonMatch) {
+        limpio &#x3D; jsonMatch[0];
+      }
+
+      const parsed &#x3D; JSON.parse(limpio);
+      if (parsed.error) return parsed.error;
+      return &#x27;&#x27;;
+    } catch {
+      return contenido;
+    }
+  }
+
+  esReceta(data: any): boolean {
+    if (!data || !data.tipo) return false;
+    const tipo &#x3D; data.tipo.toUpperCase().trim();
+    return tipo &#x3D;&#x3D;&#x3D; &#x27;RECETA&#x27; || tipo &#x3D;&#x3D;&#x3D; &#x27;RECETA DE COCINA&#x27; || tipo.includes(&#x27;RECETA&#x27;);
+  }
+
+  esManualidad(data: any): boolean {
+    if (!data || !data.tipo) return false;
+    const tipo &#x3D; data.tipo.toUpperCase().trim();
+    return tipo &#x3D;&#x3D;&#x3D; &#x27;MANUALIDAD&#x27; || tipo.includes(&#x27;MANUALIDAD&#x27;);
+  }
+
+  buscar(): void {
+    if (!this.prompt.trim()) return;
+
+    if (this.prompt.trim().length &lt; 10) {
+      this.errorPrompt &#x3D; &#x27;El prompt debe tener al menos 10 caracteres. Describe mejor tu manualidad.&#x27;;
+      this.cdr.detectChanges();
+      return;
+    }
+
+    this.errorPrompt &#x3D; &#x27;&#x27;;
+
+    if (!this.authService.isLoggedIn()) {
+      this.router.navigate([&#x27;/login&#x27;]);
+      return;
+    }
+
+    if (!this.titulo.trim()) {
+      this.titulo &#x3D; this.prompt;
+    }
+
+    this.resultadosMostrados &#x3D; true;
+    this.buscando &#x3D; true;
+    this.videoListo &#x3D; false;
+
+    this.ias.forEach(ia &#x3D;&gt; {
+      ia.contenido &#x3D; &#x27;&#x27;;
+      ia.error &#x3D; &#x27;&#x27;;
+      ia.cargando &#x3D; false;
+      ia.urlVideo &#x3D; &#x27;&#x27;;
+      ia.generandoVideo &#x3D; false;
+      ia.errorVideo &#x3D; &#x27;&#x27;;
+      ia.recetaId &#x3D; 0;
+    });
+
+    const usuarioId &#x3D; this.authService.getId();
+
+    if (this.iaSeleccionada &#x3D;&#x3D;&#x3D; &#x27;todas&#x27;) {
+      this.ias.forEach(ia &#x3D;&gt; ia.cargando &#x3D; true);
+      this.cdr.detectChanges();
+
+      this.recetaService.generarTodas(
+        this.titulo, &#x27;MANUALIDAD&#x27;, this.prompt, usuarioId
+      ).subscribe({
+        next: (res: any) &#x3D;&gt; {
+          this.buscando &#x3D; false;
+
+          this.ias[0].cargando &#x3D; false;
+          this.ias[0].contenido &#x3D; res.recetaGPT || &#x27;&#x27;;
+          this.ias[0].recetaId &#x3D; res.recetaId;
+          if (!res.exitosaGPT) this.ias[0].error &#x3D; &#x27;OpenAI no pudo generar las instrucciones.&#x27;;
+
+          this.ias[1].cargando &#x3D; false;
+          this.ias[1].contenido &#x3D; res.recetaGemini || &#x27;&#x27;;
+          this.ias[1].recetaId &#x3D; res.recetaId;
+          if (!res.exitosaGemini) this.ias[1].error &#x3D; &#x27;Gemini no pudo generar las instrucciones.&#x27;;
+
+          this.ias[2].cargando &#x3D; false;
+          this.ias[2].contenido &#x3D; res.recetaClaude || &#x27;&#x27;;
+          this.ias[2].recetaId &#x3D; res.recetaId;
+          if (!res.exitosaClaude) this.ias[2].error &#x3D; &#x27;Claude no pudo generar las instrucciones.&#x27;;
+
+          this.videoListo &#x3D; false;
+          this.cdr.detectChanges();
+        },
+        error: (err) &#x3D;&gt; {
+          this.buscando &#x3D; false;
+          this.resultadosMostrados &#x3D; false;
+          const msg &#x3D; err.error || &#x27;&#x27;;
+          if (err.status &#x3D;&#x3D;&#x3D; 400) {
+            this.errorPrompt &#x3D; msg.includes(&#x27;10 caracteres&#x27;)
+              ? &#x27;El prompt debe tener al menos 10 caracteres. Describe mejor tu manualidad.&#x27;
+              : msg;
+          } else if (err.status &#x3D;&#x3D;&#x3D; 503) {
+            this.errorPrompt &#x3D; &#x27;Ninguna IA pudo generar las instrucciones. Intenta con un prompt más descriptivo.&#x27;;
+          } else {
+            this.errorPrompt &#x3D; &#x27;Error al conectar con las IAs. Intenta de nuevo.&#x27;;
+          }
+          this.ias.forEach(ia &#x3D;&gt; ia.cargando &#x3D; false);
+          this.cdr.detectChanges();
+        }
+      });
+
+    } else {
+      const indice &#x3D; this.opcionesIA.findIndex(o &#x3D;&gt; o.key &#x3D;&#x3D;&#x3D; this.iaSeleccionada);
+      this.ias[indice].cargando &#x3D; true;
+      this.cdr.detectChanges();
+
+      this.recetaService.generarUna(
+        this.prompt, &#x27;MANUALIDAD&#x27;, 1, usuarioId, this.iaSeleccionada, this.titulo
+      ).subscribe({
+        next: (res: any) &#x3D;&gt; {
+          this.buscando &#x3D; false;
+          this.ias[indice].cargando &#x3D; false;
+          this.ias[indice].contenido &#x3D; res.contenido;
+          this.ias[indice].recetaId &#x3D; res.recetaId;
+          this.cdr.detectChanges();
+        },
+        error: (err) &#x3D;&gt; {
+          this.buscando &#x3D; false;
+          this.ias[indice].cargando &#x3D; false;
+          this.resultadosMostrados &#x3D; false;
+          this.errorPrompt &#x3D; err.status &#x3D;&#x3D;&#x3D; 400
+            ? &#x27;El prompt debe tener al menos 10 caracteres.&#x27;
+            : &#x27;Error al conectar con la IA.&#x27;;
+          this.cdr.detectChanges();
+        }
+      });
+    }
+  }
+
+  descargarPdf(ia: RespuestaIA): void {
+    if (!ia.recetaId) return;
+    const usuarioId &#x3D; this.authService.getId();
+    const iaKey &#x3D; ia.nombre.toLowerCase() &#x3D;&#x3D;&#x3D; &#x27;openai&#x27; ? &#x27;gpt&#x27; : ia.nombre.toLowerCase();
+
+    this.recetaService.seleccionarIA(ia.recetaId, iaKey, usuarioId).subscribe({
+      next: () &#x3D;&gt; {
+        this.recetaService.descargarPdf(ia.recetaId, usuarioId).subscribe({
+          next: (blob) &#x3D;&gt; {
+            const url &#x3D; URL.createObjectURL(blob);
+            const a &#x3D; document.createElement(&#x27;a&#x27;);
+            a.href &#x3D; url;
+            a.download &#x3D; &#x60;manualidad-${ia.nombre.toLowerCase()}-${this.prompt.replace(/\s+/g, &#x27;-&#x27;)}.pdf&#x60;;
+            a.click();
+            URL.revokeObjectURL(url);
+          },
+          error: () &#x3D;&gt; console.error(&#x27;Error al descargar PDF&#x27;)
+        });
+      },
+      error: () &#x3D;&gt; console.error(&#x27;Error al seleccionar IA para PDF&#x27;)
+    });
+  }
+
+  generarVideo(ia: RespuestaIA): void {
+    if (!ia.contenido) return;
+    ia.generandoVideo &#x3D; true;
+    ia.errorVideo &#x3D; &#x27;&#x27;;
+    const usuarioId &#x3D; this.authService.getId();
+    this.videoService.generarVideo(ia.contenido, this.titulo, usuarioId).subscribe({
+      next: (rutaVideo: string) &#x3D;&gt; {
+        ia.generandoVideo &#x3D; false;
+        ia.urlVideo &#x3D; &#x27;http://localhost:8081/videos/&#x27; + rutaVideo;
+        this.videoListo &#x3D; true;
+        this.cdr.detectChanges();
+      },
+      error: () &#x3D;&gt; {
+        ia.generandoVideo &#x3D; false;
+        ia.errorVideo &#x3D; &#x27;Error al generar el video. Intenta de nuevo.&#x27;;
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
+  logout(): void {
+    this.authService.logout();
+    this.router.navigate([&#x27;/login&#x27;]);
+  }
+
+  limpiar(): void {
+    this.prompt &#x3D; &#x27;&#x27;;
+    this.titulo &#x3D; &#x27;&#x27;;
+    this.errorPrompt &#x3D; &#x27;&#x27;;
+    this.resultadosMostrados &#x3D; false;
+    this.buscando &#x3D; false;
+    this.videoListo &#x3D; false;
+    this.ias.forEach(ia &#x3D;&gt; {
+      ia.contenido &#x3D; &#x27;&#x27;;
+      ia.error &#x3D; &#x27;&#x27;;
+      ia.cargando &#x3D; false;
+      ia.urlVideo &#x3D; &#x27;&#x27;;
+      ia.generandoVideo &#x3D; false;
+      ia.errorVideo &#x3D; &#x27;&#x27;;
+      ia.recetaId &#x3D; 0;
+    });
+  }
+}
+</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'RespuestaIA.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

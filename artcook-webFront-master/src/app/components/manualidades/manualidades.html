@@ -1,0 +1,228 @@
+<div class="recetas-page">
+
+  <header class="recetas-header">
+    <div class="header-inner">
+      <a routerLink="/" class="brand">Art<span>Cook</span></a>
+      <nav class="header-nav">
+        <a routerLink="/recetas" class="nav-link">Recetas</a>
+        <a routerLink="/manualidades" class="nav-link active">Manualidades</a>
+      </nav>
+      <button class="btn-salir" (click)="logout()">
+        <i class="bi bi-box-arrow-right"></i> Salir
+      </button>
+    </div>
+  </header>
+
+  <section class="hero-recetas hero-manualidades">
+    <div class="hero-inner">
+      <h1><i class="bi bi-scissors"></i> Manualidades con IA</h1>
+      <p>Describe lo que quieres crear y obtén instrucciones de 3 IAs distintas</p>
+
+      <div class="ia-selector">
+        @for (opcion of opcionesIA; track opcion.key) {
+          <button class="btn-ia" [class.activo]="iaSeleccionada === opcion.key" (click)="seleccionarIA(opcion.key)">
+            <i class="bi" [class]="opcion.icono"></i> {{ opcion.nombre }}
+          </button>
+        }
+        <button class="btn-ia" [class.activo]="iaSeleccionada === 'todas'" (click)="seleccionarIA('todas')">
+          <i class="bi bi-grid"></i> Todas
+        </button>
+      </div>
+
+      <div class="search-fields">
+        <input type="text" [(ngModel)]="titulo" placeholder="Título de la manualidad (opcional)" class="input-titulo" [disabled]="buscando" />
+        <div class="search-box">
+          <input
+            type="text"
+            [(ngModel)]="prompt"
+            placeholder="Ej: porta retratos con palitos, muñeco de tela, origami de barco..."
+            (keyup.enter)="buscar()"
+            [disabled]="buscando"
+          />
+
+          @if (errorPrompt) {
+            <div class="error-prompt">
+              <i class="bi bi-exclamation-triangle-fill"></i>
+              {{ errorPrompt }}
+            </div>
+          }
+
+          <button class="btn-buscar" (click)="buscar()" [disabled]="buscando || !prompt.trim()">
+            @if (buscando) {
+              <i class="bi bi-arrow-clockwise spin"></i> Generando...
+            } @else {
+              <i class="bi bi-search"></i> Buscar manualidad
+            }
+          </button>
+        </div>
+      </div>
+
+      @if (resultadosMostrados) {
+        <button class="btn-limpiar" (click)="limpiar()">
+          <i class="bi bi-x-circle"></i> Nueva búsqueda
+        </button>
+      }
+    </div>
+  </section>
+
+  @if (resultadosMostrados) {
+    <section class="resultados-section">
+      <div class="resultados-inner">
+
+        <h2 class="resultados-titulo">Manualidad para: <span>"{{ prompt }}"</span></h2>
+
+        <div class="ias-grid">
+          @for (ia of ias; track ia.nombre) {
+            <div class="ia-card">
+              <div class="ia-card-header">
+                <i class="bi" [class]="ia.icono"></i>
+                <span>{{ ia.nombre }}</span>
+              </div>
+
+              <div class="ia-card-body">
+                @if (ia.cargando) {
+                  <div class="ia-loading">
+                    <div class="loading-dots"><span></span><span></span><span></span></div>
+                    <p>{{ ia.nombre }} está generando las instrucciones...</p>
+                  </div>
+                } @else if (ia.error) {
+                  <div class="ia-error">
+                    <i class="bi bi-exclamation-triangle"></i>
+                    <p>{{ ia.error }}</p>
+                    <button class="btn-reintentar" (click)="buscar()">Reintentar</button>
+                  </div>
+                } @else if (ia.contenido) {
+
+                  @if (parsearContenido(ia.contenido); as data) {
+
+                    @if (esReceta(data)) {
+                      <div class="receta-card">
+                        <h3 class="receta-nombre">{{ data.nombre }}</h3>
+                        <div class="receta-meta">
+                          @if (data.porciones) { <span><i class="bi bi-people"></i> {{ data.porciones }} porciones</span> }
+                          @if (data.tiempo_preparacion) { <span><i class="bi bi-clock"></i> {{ data.tiempo_preparacion }}</span> }
+                          @if (data.dificultad) { <span><i class="bi bi-bar-chart"></i> {{ data.dificultad }}</span> }
+                        </div>
+                        @if (data.ingredientes?.length) {
+                          <div class="receta-seccion">
+                            <h4><i class="bi bi-basket"></i> Ingredientes</h4>
+                            <ul class="receta-lista">
+                              @for (ing of data.ingredientes; track ing.nombre) {
+                                <li><span class="ing-nombre">{{ ing.nombre }}</span><span class="ing-cantidad">{{ ing.cantidad }}</span></li>
+                              }
+                            </ul>
+                          </div>
+                        }
+                        @if (data.pasos?.length) {
+                          <div class="receta-seccion">
+                            <h4><i class="bi bi-list-ol"></i> Pasos</h4>
+                            <ol class="receta-pasos">
+                              @for (paso of data.pasos; track $index) {
+                                <li>{{ paso }}</li>
+                              }
+                            </ol>
+                          </div>
+                        }
+                      </div>
+                    }
+
+                    @if (esManualidad(data)) {
+                      <div class="receta-card">
+                        <h3 class="receta-nombre">{{ data.nombre }}</h3>
+                        <div class="receta-meta">
+                          @if (data.dificultad) { <span><i class="bi bi-bar-chart"></i> {{ data.dificultad }}</span> }
+                          @if (data.tiempo_estimado) { <span><i class="bi bi-clock"></i> {{ data.tiempo_estimado }}</span> }
+                        </div>
+                        @if (data.materiales?.length) {
+                          <div class="receta-seccion">
+                            <h4><i class="bi bi-tools"></i> Materiales</h4>
+                            <ul class="receta-lista">
+                              @for (mat of data.materiales; track mat.nombre) {
+                                <li><span class="ing-nombre">{{ mat.nombre }}</span><span class="ing-cantidad">{{ mat.cantidad }}</span></li>
+                              }
+                            </ul>
+                          </div>
+                        }
+                        @if (data.pasos?.length) {
+                          <div class="receta-seccion">
+                            <h4><i class="bi bi-list-ol"></i> Pasos</h4>
+                            <ol class="receta-pasos">
+                              @for (paso of data.pasos; track $index) {
+                                <li>{{ paso }}</li>
+                              }
+                            </ol>
+                          </div>
+                        }
+                      </div>
+                    }
+
+                  } @else {
+                    <div class="ia-error">
+                      <i class="bi bi-exclamation-triangle"></i>
+                      <p>{{ obtenerError(ia.contenido) || ia.contenido }}</p>
+                    </div>
+                  }
+
+                }
+              </div>
+
+              @if (!ia.cargando && ia.contenido && parsearContenido(ia.contenido)) {
+                <div class="ia-card-footer">
+
+                  <button class="btn-descargar" (click)="descargarPdf(ia)">
+                    <i class="bi bi-file-pdf"></i> Descargar PDF
+                  </button>
+
+                  @if (!ia.urlVideo) {
+                    <button class="btn-video" (click)="generarVideo(ia)" [disabled]="ia.generandoVideo">
+                      @if (ia.generandoVideo) {
+                        <i class="bi bi-arrow-clockwise spin"></i> Generando video...
+                      } @else {
+                        <i class="bi bi-camera-video"></i> Generar video
+                      }
+                    </button>
+                  }
+
+                  @if (ia.errorVideo) {
+                    <p class="video-error-inline">
+                      <i class="bi bi-exclamation-triangle"></i> {{ ia.errorVideo }}
+                    </p>
+                  }
+
+                </div>
+              }
+
+            </div>
+          }
+        </div>
+
+        @if (videoListo) {
+          <div class="videos-grid">
+            @for (ia of ias; track ia.nombre) {
+              @if (ia.urlVideo) {
+                <div class="video-panel">
+                  <div class="video-panel-header">
+                    <i class="bi bi-camera-video"></i>
+                    <h3>Video — {{ ia.nombre }}</h3>
+                  </div>
+                  <div class="video-panel-body">
+                    <video controls class="video-player">
+                      <source [src]="ia.urlVideo" type="video/mp4">
+                    </video>
+                    <div class="video-actions">
+                      <a [href]="ia.urlVideo" download class="btn-descargar-video">
+                        <i class="bi bi-download"></i> Ver video
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              }
+            }
+          </div>
+        }
+
+      </div>
+    </section>
+  }
+
+</div>

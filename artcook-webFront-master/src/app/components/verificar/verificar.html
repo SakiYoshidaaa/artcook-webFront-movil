@@ -1,0 +1,126 @@
+<section class="verificar-section">
+  <div class="verificar-bg">
+    <div class="bg-circle bg-circle-1"></div>
+    <div class="bg-circle bg-circle-2"></div>
+    <div class="bg-circle bg-circle-3"></div>
+  </div>
+
+  <div class="verificar-container">
+
+    <div class="brand-header">
+      <span class="brand-icon">🍽️</span>
+      <span class="brand-name">ArtCook</span>
+    </div>
+
+    <div class="verificar-card">
+
+      <div *ngIf="estado === 'verificando'" class="estado-verificando">
+        <div class="spinner-ring">
+          <div class="ring-inner"></div>
+        </div>
+        <h2>Verificando tu correo</h2>
+        <p>Por favor espera un momento...</p>
+      </div>
+
+      <div *ngIf="estado === 'exito'" class="estado-exito">
+        <div class="icon-circle icon-success">
+          <i class="bi bi-check-lg"></i>
+        </div>
+        <h2>¡Correo verificado!</h2>
+        <p class="estado-desc">
+          Tu cuenta ha sido verificada exitosamente.<br>
+          Ya puedes empezar a explorar recetas y manualidades con IA.
+        </p>
+        <div class="countdown-msg" *ngIf="countdown > 0">
+          Redirigiendo en <strong>{{ countdown }}</strong> segundo{{ countdown !== 1 ? 's' : '' }}...
+        </div>
+        <button class="btn-primary" (click)="irALogin()">
+          <i class="bi bi-box-arrow-in-right"></i>
+          Ir al inicio de sesión
+        </button>
+      </div>
+
+      <div *ngIf="estado === 'error'" class="estado-error">
+        <div class="icon-circle icon-error">
+          <i class="bi bi-x-lg"></i>
+        </div>
+        <h2>Enlace no válido</h2>
+        <p class="estado-desc">
+          El enlace de verificación ha expirado o no es válido.<br>
+          Puedes solicitar un nuevo enlace a continuación.
+        </p>
+
+        <div class="detail-error" *ngIf="errorDetail">
+          <i class="bi bi-info-circle"></i>
+          {{ errorDetail }}
+        </div>
+
+        <div class="reenviar-section">
+          <p class="reenviar-label">Ingresa tu correo para reenviar la verificación:</p>
+          <div class="reenviar-form">
+            <div class="input-wrapper">
+              <i class="bi bi-envelope input-icon"></i>
+              <input
+                type="email"
+                [(ngModel)]="emailReenvio"
+                placeholder="tucorreo@ejemplo.com"
+                [disabled]="reenvioLoading"
+              />
+            </div>
+            <button
+              class="btn-reenviar"
+              (click)="reenviarVerificacion()"
+              [disabled]="reenvioLoading || !emailReenvio"
+            >
+              <span *ngIf="!reenvioLoading">
+                <i class="bi bi-send-fill"></i>
+                Reenviar correo
+              </span>
+              <span *ngIf="reenvioLoading" class="loading-spinner">
+                <i class="bi bi-arrow-clockwise spin"></i>
+                Enviando...
+              </span>
+            </button>
+          </div>
+
+          <div class="alert-box alert-success" *ngIf="reenvioExitoso">
+            <i class="bi bi-envelope-check-fill"></i>
+            ¡Correo reenviado! Revisa tu bandeja de entrada.
+          </div>
+        </div>
+
+        <div class="back-links">
+          <a routerLink="/login" class="link-secondary">
+            <i class="bi bi-arrow-left"></i>
+            Volver al inicio de sesión
+          </a>
+          <span class="link-dot">·</span>
+          <a routerLink="/registro" class="link-secondary">
+            Crear cuenta nueva
+          </a>
+        </div>
+      </div>
+
+      <div *ngIf="estado === 'yaVerificado'" class="estado-ya-verificado">
+        <div class="icon-circle icon-info">
+          <i class="bi bi-shield-check"></i>
+        </div>
+        <h2>Ya estás verificado</h2>
+        <p class="estado-desc">
+          Tu correo ya fue verificado anteriormente.<br>
+          Puedes iniciar sesión directamente.
+        </p>
+        <button class="btn-primary" (click)="irALogin()">
+          <i class="bi bi-box-arrow-in-right"></i>
+          Iniciar sesión
+        </button>
+      </div>
+
+    </div>
+
+    <div class="verificar-footer">
+      <p>¿Necesitas ayuda? <a href="mailto:soporte@artcook.com">soporte&#64;artcook.com</a></p>
+    </div>
+
+  </div>
+</section>

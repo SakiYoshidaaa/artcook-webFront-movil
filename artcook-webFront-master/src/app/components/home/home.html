@@ -1,0 +1,127 @@
+<header id="header" class="header sticky-top">
+  <div class="container d-flex align-items-center justify-content-between">
+    <a class="logo d-flex align-items-center" routerLink="/">
+      <h1>Art<span>Cook</span></h1>
+    </a>
+    <nav id="navmenu" class="navmenu">
+      <ul>
+        <li><a routerLink="/" class="active">Inicio</a></li>
+        <li><a routerLink="/recetas">Recetas</a></li>
+        <li><a routerLink="/manualidades">Manualidades</a></li>
+      </ul>
+      <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+    </nav>
+    <a routerLink="/login" class="btn-getstarted">Ingresar</a>
+  </div>
+</header>
+
+<section class="hero section dark-background">
+  <div class="container">
+    <div class="row gy-4 justify-content-center justify-content-lg-start">
+      <div class="col-lg-6 order-2 order-lg-1 d-flex flex-column justify-content-center">
+        <h1>Recetas & Manualidades<br>con <span>Inteligencia Artificial</span></h1>
+        <p>Descubre recetas de cocina y proyectos de manualidades generados por 3 IAs diferentes. Compara, descarga y crea.</p>
+        <div class="d-flex">
+          <a routerLink="/registro" class="btn-get-started">Comenzar gratis</a>
+          <a routerLink="/recetas" class="btn-watch-video d-flex align-items-center ms-4">
+            <i class="bi bi-play-circle"></i>
+            <span>Ver recetas</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why-us section">
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-lg-4">
+        <div class="why-box">
+          <h3>¿Por qué ArtCook?</h3>
+          <p>Combinamos el poder de tres inteligencias artificiales para darte las mejores recetas y manualidades, con la posibilidad de descargarlas en texto y video.</p>
+          <a routerLink="/registro" class="more-btn">Regístrate <i class="bi bi-chevron-right"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-8 d-flex align-items-stretch">
+        <div class="row gy-4">
+          <div class="col-xl-4">
+            <div class="icon-box d-flex flex-column justify-content-center align-items-center">
+              <i class="bi bi-robot"></i>
+              <h4>3 IAs distintas</h4>
+              <p>Compara resultados de OpenAI, Gemini y Claude en un solo lugar.</p>
+            </div>
+          </div>
+          <div class="col-xl-4">
+            <div class="icon-box d-flex flex-column justify-content-center align-items-center">
+              <i class="bi bi-camera-video"></i>
+              <h4>Genera videos</h4>
+              <p>Obtén videos explicativos generados por IA para cada receta o manualidad.</p>
+            </div>
+          </div>
+          <div class="col-xl-4">
+            <div class="icon-box d-flex flex-column justify-content-center align-items-center">
+              <i class="bi bi-download"></i>
+              <h4>Descarga todo</h4>
+              <p>Guarda tus recetas y manualidades favoritas en texto o video cuando quieras.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section light-background">
+  <div class="container">
+    <div class="section-title">
+      <h2>Categorías</h2>
+      <p>¿Qué quieres <span class="description-title">explorar</span> hoy?</p>
+    </div>
+    <div class="row gy-4 justify-content-center">
+      <div class="col-lg-5">
+        <div class="card-categoria">
+          <i class="bi bi-egg-fried"></i>
+          <h3>Recetas de Cocina</h3>
+          <p>Escribe un ingrediente o plato y obtén recetas detalladas generadas por IA con video incluido.</p>
+          <a routerLink="/recetas" class="btn-categoria">Explorar recetas</a>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="card-categoria">
+          <i class="bi bi-scissors"></i>
+          <h3>Manualidades</h3>
+          <p>Describe lo que quieres crear y obtén instrucciones paso a paso con materiales y video tutorial.</p>
+          <a routerLink="/manualidades" class="btn-categoria">Explorar manualidades</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="row gy-3">
+      <div class="col-lg-4">
+        <h4>Art<span style="color: var(--accent-color)">Cook</span></h4>
+        <p>Recetas y manualidades generadas con inteligencia artificial.</p>
+      </div>
+      <div class="col-lg-4">
+        <h4>Navegación</h4>
+        <ul class="list-unstyled">
+          <li><a routerLink="/">Inicio</a></li>
+          <li><a routerLink="/recetas">Recetas</a></li>
+          <li><a routerLink="/manualidades">Manualidades</a></li>
+          <li><a routerLink="/login">Ingresar</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h4>Contacto</h4>
+        <p>artcook.verify&#64;gmail.com</p>
+      </div>
+    </div>
+    <div class="copyright text-center mt-4">
+      <p>© 2026 ArtCook. Todos los derechos reservados.</p>
+    </div>
+  </div>
+</footer>

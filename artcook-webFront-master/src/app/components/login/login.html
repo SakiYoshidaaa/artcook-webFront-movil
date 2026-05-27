@@ -1,0 +1,38 @@
+<div class="login-page">
+  <div class="login-container">
+    <div class="login-brand">
+      <a routerLink="/">Art<span>Cook</span></a>
+    </div>
+
+    <h2 class="login-title">Bienvenido de nuevo</h2>
+    <p class="login-subtitle">Ingresa con tu cuenta para continuar</p>
+
+    @if (mensaje) {
+      <div [class]="'alert alert-' + tipoMensaje">
+        {{ mensaje }}
+      </div>
+    }
+
+    <div class="form-group">
+      <label>Correo electrónico</label>
+      <input type="email" [(ngModel)]="email" placeholder="tu@correo.com" (keyup.enter)="login()">
+    </div>
+
+    <div class="form-group">
+      <label>Contraseña</label>
+      <input type="password" [(ngModel)]="contrasena" placeholder="********" (keyup.enter)="login()">
+    </div>
+
+    <button class="btn-login" (click)="login()" [disabled]="cargando">
+      @if (cargando) {
+        <i class="bi bi-arrow-clockwise spin"></i> Ingresando...
+      } @else {
+        Ingresar
+      }
+    </button>
+
+    <p class="login-footer">
+      ¿No tienes cuenta? <a routerLink="/registro">Regístrate aquí</a>
+    </p>
+  </div>
+</div>
