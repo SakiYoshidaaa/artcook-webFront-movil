@@ -254,7 +254,7 @@ export class ManualidadesComponent {
     this.videoService.generarVideo(ia.contenido, this.titulo, usuarioId).subscribe({
       next: (rutaVideo: string) => {
         ia.generandoVideo = false;
-        ia.urlVideo = 'http://localhost:8081/videos/' + rutaVideo;
+        ia.urlVideo = 'https://gpcueb.org/artcook/' + rutaVideo;
         this.videoListo = true;
         this.cdr.detectChanges();
       },
