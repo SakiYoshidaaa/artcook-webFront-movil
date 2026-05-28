@@ -1,6 +1,6 @@
 .recetas-page {
   min-height: 100vh;
-  background: #fafafa;
+  background: #fafafa
 }
 
 .recetas-header {
@@ -9,7 +9,7 @@
   padding: 16px 0;
   position: sticky;
   top: 0;
-  z-index: 100;
+  z-index: 100
 }
 
 .header-inner {
@@ -18,7 +18,7 @@
   padding: 0 24px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: space-between
 }
 
 .brand {
@@ -26,16 +26,16 @@
   font-weight: 700;
   color: #37373f;
   text-decoration: none;
-  font-family: var(--heading-font);
+  font-family: var(--heading-font)
 }
 
 .brand span {
-  color: #2ecc71;
+  color: var(--accent-color)
 }
 
 .header-nav {
   display: flex;
-  gap: 24px;
+  gap: 24px
 }
 
 .nav-link {
@@ -43,38 +43,36 @@
   text-decoration: none;
   font-weight: 500;
   font-size: 15px;
-  transition: color 0.3s;
+  transition: color .3s
 }
 
-.nav-link:hover,
-.nav-link.active {
-  color: #2ecc71;
+.nav-link:hover, .nav-link.active {
+  color: var(--accent-color)
 }
 
 .btn-salir {
-  background: none;
+  background: transparent;
   border: none;
-  cursor: pointer;
   color: #7f7f90;
-  text-decoration: none;
   font-size: 14px;
   font-weight: 500;
-  transition: color 0.3s;
+  cursor: pointer;
+  transition: color .3s
 }
 
 .btn-salir:hover {
-  color: #2ecc71;
+  color: var(--accent-color)
 }
 
 .hero-recetas {
-  background: linear-gradient(135deg, #0a1628 0%, #1a3a2a 100%);
+  background: linear-gradient(135deg, #1a1a1a, #2d0000);
   padding: 60px 24px;
-  text-align: center;
+  text-align: center
 }
 
 .hero-inner {
   max-width: 800px;
-  margin: 0 auto;
+  margin: 0 auto
 }
 
 .hero-recetas h1 {
@@ -82,48 +80,50 @@
   font-size: 42px;
   font-weight: 700;
   margin-bottom: 12px;
+  font-family: var(--heading-font)
 }
 
 .hero-recetas h1 i {
-  color: #2ecc71;
-  margin-right: 12px;
+  color: var(--accent-color);
+  margin-right: 12px
 }
 
 .hero-recetas p {
-  color: rgba(255,255,255,0.7);
+  color: rgba(255, 255, 255, .7);
   font-size: 16px;
-  margin-bottom: 32px;
+  margin-bottom: 32px
 }
 
 .search-fields {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 12px
 }
 
 .input-titulo {
   width: 100%;
   padding: 14px 20px;
   border-radius: 50px;
-  border: 1px solid rgba(255,255,255,0.2);
+  border: none;
   outline: none;
   font-size: 15px;
-  background: rgba(255,255,255,0.15);
+  background: rgba(255, 255, 255, .15);
   color: #fff;
-  box-sizing: border-box;
+  box-sizing: border-box
 }
 
 .input-titulo::placeholder {
-  color: rgba(255,255,255,0.5);
+  color: rgba(255, 255, 255, .5)
 }
 
 .search-box {
   display: flex;
+  align-items: center;
   gap: 12px;
   background: #fff;
   border-radius: 50px;
   padding: 8px 8px 8px 24px;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, .2)
 }
 
 .search-box input {
@@ -132,144 +132,120 @@
   outline: none;
   font-size: 15px;
   background: transparent;
-  color: #37373f;
+  color: #37373f
 }
 
 .btn-buscar {
-  background: #2ecc71;
+  background: var(--accent-color);
   color: #fff;
   border: none;
   border-radius: 50px;
-  padding: 12px 28px;
-  font-size: 15px;
+  padding: 10px 22px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.3s;
+  transition: background .3s;
   white-space: nowrap;
+  flex-shrink: 0
 }
 
 .btn-buscar:hover:not(:disabled) {
-  background: color-mix(in srgb, #2ecc71, transparent 15%);
+  background: color-mix(in srgb, var(--accent-color), transparent 15%)
 }
 
 .btn-buscar:disabled {
-  opacity: 0.7;
-  cursor: not-allowed;
+  opacity: .7;
+  cursor: not-allowed
 }
 
 .btn-limpiar {
   margin-top: 16px;
   background: transparent;
-  border: 1px solid rgba(255,255,255,0.3);
-  color: rgba(255,255,255,0.7);
+  border: 1px solid rgba(255, 255, 255, .3);
+  color: rgba(255, 255, 255, .7);
   padding: 8px 20px;
   border-radius: 50px;
   cursor: pointer;
   font-size: 14px;
-  transition: all 0.3s;
+  transition: all .3s
 }
 
 .btn-limpiar:hover {
   border-color: #fff;
-  color: #fff;
-}
-
-.ia-selector {
-  display: flex;
-  gap: 10px;
-  justify-content: center;
-  flex-wrap: wrap;
-  margin-bottom: 24px;
-}
-
-.btn-ia {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(255,255,255,0.1);
-  border: 1px solid rgba(255,255,255,0.2);
-  color: rgba(255,255,255,0.7);
-  padding: 10px 20px;
-  border-radius: 50px;
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.3s;
-}
-
-.btn-ia:hover {
-  background: rgba(255,255,255,0.2);
-  border-color: rgba(255,255,255,0.4);
-  color: #fff;
-}
-
-.btn-ia.activo {
-  background: #2ecc71;
-  border-color: #2ecc71;
-  color: #fff;
-  box-shadow: 0 4px 15px rgba(46,204,113,0.4);
-}
-
-.btn-ia i {
-  font-size: 16px;
+  color: #fff
 }
 
 .resultados-section {
-  padding: 48px 24px;
+  padding: 48px 24px
 }
 
 .resultados-inner {
   max-width: 1200px;
-  margin: 0 auto;
+  margin: 0 auto
 }
 
 .resultados-titulo {
   font-size: 24px;
   font-weight: 600;
   margin-bottom: 32px;
-  color: #37373f;
+  color: #37373f
 }
 
 .resultados-titulo span {
-  color: #2ecc71;
+  color: var(--accent-color)
 }
 
-.ias-grid {
+.ias-grid, .videos-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns:repeat(3, 1fr);
   gap: 24px;
-  margin-bottom: 32px;
+  margin-bottom: 32px
+}
+
+@media (max-width: 900px) {
+  .ias-grid, .videos-grid {
+    grid-template-columns:1fr
+  }
+}
+
+.ia-card, .video-panel {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, .08);
+  overflow: hidden
 }
 
 .ia-card {
-  background: #fff;
-  border-radius: 16px;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
   display: flex;
-  flex-direction: column;
-  overflow: hidden;
+  flex-direction: column
 }
 
-.ia-card-header {
-  background: linear-gradient(135deg, #0a1628, #1a3a2a);
+.ia-card-header, .video-panel-header {
+  background: linear-gradient(135deg, #1a1a1a, #2d0000);
   color: #fff;
   padding: 16px 20px;
   display: flex;
   align-items: center;
   gap: 10px;
   font-weight: 600;
-  font-size: 16px;
+  font-size: 16px
 }
 
-.ia-card-header i {
+.ia-card-header i, .video-panel-header i {
   font-size: 20px;
-  color: #2ecc71;
+  color: var(--accent-color)
+}
+
+.video-panel-header h3 {
+  margin: 0;
+  color: #fff;
+  font-size: 16px
 }
 
 .ia-card-body {
   flex: 1;
   padding: 20px;
-  min-height: 200px;
+  min-height: 200px
 }
 
 .ia-loading {
@@ -279,28 +255,39 @@
   justify-content: center;
   height: 200px;
   gap: 16px;
-  color: #7f7f90;
+  color: #7f7f90
 }
 
 .loading-dots {
   display: flex;
-  gap: 8px;
+  gap: 8px
 }
 
 .loading-dots span {
   width: 10px;
   height: 10px;
-  background: #2ecc71;
+  background: var(--accent-color);
   border-radius: 50%;
-  animation: bounce 1.2s infinite;
+  animation: bounce 1.2s infinite
 }
 
-.loading-dots span:nth-child(2) { animation-delay: 0.2s; }
-.loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+.loading-dots span:nth-child(2) {
+  animation-delay: .2s
+}
+
+.loading-dots span:nth-child(3) {
+  animation-delay: .4s
+}
 
 @keyframes bounce {
-  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
-  40% { transform: scale(1); opacity: 1; }
+  0%, 80%, 100% {
+    transform: scale(.6);
+    opacity: .4
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1
+  }
 }
 
 .ia-error {
@@ -311,131 +298,49 @@
   height: 200px;
   gap: 12px;
   color: #c0392b;
-  text-align: center;
+  text-align: center
 }
 
 .ia-error i {
-  font-size: 32px;
-}
-
-.ia-contenido pre {
-  white-space: pre-wrap;
-  font-family: var(--default-font);
-  font-size: 14px;
-  color: #37373f;
-  line-height: 1.7;
-  margin: 0;
+  font-size: 32px
 }
 
 .ia-card-footer {
   padding: 16px 20px;
-  border-top: 1px solid #f0f0f0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  border-top: 1px solid #f0f0f0
 }
 
 .btn-descargar {
   background: transparent;
-  border: 1px solid #2ecc71;
-  color: #2ecc71;
-  padding: 10px 16px;
+  border: 1px solid var(--accent-color);
+  color: var(--accent-color);
+  padding: 8px 16px;
   border-radius: 50px;
   cursor: pointer;
   font-size: 13px;
   font-weight: 500;
-  transition: all 0.3s;
-  width: 100%;
+  transition: all .3s;
+  width: 100%
 }
 
 .btn-descargar:hover {
-  background: #2ecc71;
-  color: #fff;
-}
-
-.btn-video {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  background: #2ecc71;
-  color: #fff;
-  border: none;
-  padding: 10px 16px;
-  border-radius: 50px;
-  cursor: pointer;
-  font-size: 13px;
-  font-weight: 500;
-  transition: background 0.3s;
-  width: 100%;
-}
-
-.btn-video:hover:not(:disabled) {
-  background: color-mix(in srgb, #2ecc71, transparent 15%);
-}
-
-.btn-video:disabled {
-  opacity: 0.7;
-  cursor: not-allowed;
-}
-
-.video-error-inline {
-  color: #c0392b;
-  font-size: 13px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
+  background: var(--accent-color);
+  color: #fff
 }
 
 .btn-reintentar {
-  background: #2ecc71;
+  background: var(--accent-color);
   color: #fff;
   border: none;
   padding: 8px 20px;
   border-radius: 50px;
   cursor: pointer;
   font-size: 13px;
-  transition: background 0.3s;
+  transition: background .3s
 }
 
-.btn-reintentar:hover {
-  background: color-mix(in srgb, #2ecc71, transparent 15%);
-}
-
-.videos-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  margin-top: 32px;
-}
-
-.video-panel {
-  background: #fff;
-  border-radius: 16px;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-  overflow: hidden;
-}
-
-.video-panel-header {
-  background: linear-gradient(135deg, #0a1628, #1a3a2a);
-  color: #fff;
-  padding: 16px 24px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 16px;
-  font-weight: 600;
-}
-
-.video-panel-header i {
-  color: #2ecc71;
-  font-size: 20px;
-}
-
-.video-panel-header h3 {
-  margin: 0;
-  color: #fff;
-  font-size: 16px;
+.btn-reintentar:hover, .btn-video:hover:not(:disabled), .btn-descargar-video:hover {
+  background: color-mix(in srgb, var(--accent-color), transparent 15%)
 }
 
 .video-panel-body {
@@ -444,135 +349,350 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: center
 }
 
 .video-player {
   width: 100%;
-  border-radius: 8px;
+  border-radius: 8px
 }
 
 .video-actions {
   margin-top: 16px;
-  text-align: center;
+  text-align: center
 }
 
 .btn-descargar-video {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: #2ecc71;
+  background: var(--accent-color);
   color: #fff;
   padding: 10px 24px;
   border-radius: 50px;
   text-decoration: none;
   font-weight: 500;
-  transition: background 0.3s;
+  transition: background .3s
 }
 
 .btn-descargar-video:hover {
-  background: color-mix(in srgb, #2ecc71, transparent 15%);
-  color: #fff;
-}
-
-.video-error {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  color: #c0392b;
-  text-align: center;
-}
-
-.video-error i {
-  font-size: 32px;
+  color: #fff
 }
 
 .spin {
   animation: spin 1s linear infinite;
-  display: inline-block;
+  display: inline-block
 }
 
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg)
+  }
+}
+
+.ia-selector {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 24px
+}
+
+.btn-ia {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, .1);
+  border: 1px solid rgba(255, 255, 255, .2);
+  color: rgba(255, 255, 255, .7);
+  padding: 10px 20px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .3s
+}
+
+.btn-ia i {
+  font-size: 16px
+}
+
+.btn-ia:hover {
+  background: rgba(255, 255, 255, .2);
+  border-color: rgba(255, 255, 255, .4);
+  color: #fff
+}
+
+.btn-ia.activo {
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+  color: #fff
+}
+
+.porciones-wrapper {
+  display: flex;
+  justify-content: center
+}
+
+.porciones-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  background: rgba(255, 255, 255, .1);
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 50px;
+  padding: 10px 24px
+}
+
+.porciones-box label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, .85);
+  cursor: default;
+  margin: 0
+}
+
+.porciones-control {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 50px;
+  overflow: hidden
+}
+
+.porciones-btn {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, .8);
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  transition: all .2s;
+  flex-shrink: 0
+}
+
+.porciones-btn:hover:not(:disabled) {
+  background: var(--accent-color);
+  color: #fff
+}
+
+.porciones-btn:disabled {
+  opacity: .3;
+  cursor: not-allowed
+}
+
+.porciones-control input {
+  width: 40px;
+  text-align: center;
+  border: none;
+  border-left: 1px solid rgba(255, 255, 255, .15);
+  border-right: 1px solid rgba(255, 255, 255, .15);
+  outline: none;
+  background: transparent;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 0;
+  height: 36px;
+  -moz-appearance: textfield
+}
+
+.porciones-control input::-webkit-outer-spin-button, .porciones-control input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0
+}
+
+.btn-video {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--accent-color);
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background .3s;
+  width: 100%;
+  margin-top: 10px
+}
+
+.btn-video:disabled {
+  opacity: .7;
+  cursor: not-allowed
+}
+
+.video-error-inline {
+  color: #c0392b;
+  font-size: 13px;
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px
+}
+
+.receta-card {
+  padding: 1rem
+}
+
+.receta-nombre {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: .5rem
+}
+
+.receta-meta {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-size: .85rem;
+  color: #666;
+  margin-bottom: 1rem
+}
+
+.receta-meta span {
+  display: flex;
+  align-items: center;
+  gap: .3rem
+}
+
+.receta-seccion {
+  margin-bottom: 1rem
+}
+
+.receta-seccion h4 {
+  font-size: .95rem;
+  font-weight: 600;
+  margin-bottom: .5rem;
+  display: flex;
+  align-items: center;
+  gap: .3rem
+}
+
+.receta-lista {
+  list-style: none;
+  padding: 0;
+  margin: 0
+}
+
+.receta-lista li {
+  display: flex;
+  justify-content: space-between;
+  padding: .3rem 0;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: .9rem
+}
+
+.ing-nombre {
+  font-weight: 500
+}
+
+.ing-cantidad {
+  color: #888
+}
+
+.receta-pasos {
+  padding-left: 1.2rem;
+  margin: 0
+}
+
+.receta-pasos li {
+  padding: .3rem 0;
+  font-size: .9rem;
+  line-height: 1.5
+}
+
+.error-prompt {
+  background: rgba(220, 53, 69, .1);
+  border: 1px solid #dc3545;
+  color: #dc3545;
+  padding: 10px 16px;
+  border-radius: 8px;
+  margin-top: 12px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px
 }
 
 @media (max-width: 768px) {
   .header-inner {
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 12px
   }
 
   .header-nav {
     gap: 16px;
-    flex-wrap: wrap;
+    flex-wrap: wrap
   }
 
   .nav-link {
-    font-size: 14px;
+    font-size: 14px
   }
 
   .hero-recetas {
-    padding: 40px 16px;
+    padding: 40px 16px
   }
 
   .hero-recetas h1 {
-    font-size: 28px;
+    font-size: 28px
   }
 
   .hero-recetas p {
-    font-size: 15px;
+    font-size: 15px
   }
 
   .search-box {
     flex-direction: column;
     border-radius: 16px;
     padding: 16px;
-    gap: 10px;
+    gap: 10px
   }
 
   .btn-buscar {
     width: 100%;
-    padding: 14px;
+    padding: 14px
   }
 
   .ia-selector {
-    gap: 8px;
+    gap: 8px
   }
 
   .btn-ia {
     padding: 8px 14px;
-    font-size: 13px;
+    font-size: 13px
   }
 
   .resultados-section {
-    padding: 24px 16px;
+    padding: 24px 16px
   }
 
   .resultados-titulo {
     font-size: 20px;
-    margin-bottom: 20px;
+    margin-bottom: 20px
   }
 
-  .ias-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
-  .videos-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
+  .ias-grid, .videos-grid {
+    grid-template-columns:1fr;
+    gap: 16px
   }
 
   .ia-card-body {
-    min-height: 150px;
+    min-height: 150px
   }
 
-  .ia-loading {
-    height: 150px;
-  }
-
-  .ia-error {
-    height: 150px;
+  .ia-loading, .ia-error {
+    height: 150px
   }
 }
